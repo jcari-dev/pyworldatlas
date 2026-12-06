@@ -29,6 +29,7 @@ from pathlib import Path
 import sqlite3
 import struct
 import tempfile
+from typing import TypedDict
 
 from ._normalization import normalize_name
 
@@ -54,6 +55,27 @@ class PlaceRecord:
     population: int | None
     elevation_m: int | None
     fame: int
+
+
+class Column(TypedDict):
+    """One compressed column as listed in a place file header."""
+
+    name: str
+    codec: str
+    size: int
+
+
+class Header(TypedDict):
+    """The JSON header of a place file, plus where its columns start."""
+
+    format: int
+    count: int
+    precision: int
+    codes: list[str]
+    countries: list[str]
+    meta: dict[str, str]
+    columns: list[Column]
+    _offset: int
 
 
 class PlaceFileError(ValueError):
@@ -183,13 +205,13 @@ def encode(records: Sequence[PlaceRecord], *, precision: int, meta: dict[str, st
 # --- decoding -----------------------------------------------------------------
 
 
-def read_header(data: bytes) -> dict[str, object]:
+def read_header(data: bytes) -> Header:
     """Return the header of a place file."""
     if data[:4] != MAGIC or len(data) < 8:
         raise PlaceFileError("not a PyWorldAtlas place file")
     (length,) = struct.unpack_from("<I", data, 4)
     try:
-        header = json.loads(data[8:8 + length])
+        header: Header = json.loads(data[8:8 + length])
     except ValueError as error:
         raise PlaceFileError("damaged place file header") from error
     if not isinstance(header, dict) or header.get("format") != FORMAT:
@@ -241,11 +263,11 @@ def _lines(payload: bytes, codec: str, name: str, count: int) -> Iterator[str]:
 def decode(data: bytes) -> Iterator[PlaceRecord]:
     """Yield every record in a place file, in stored order."""
     header = read_header(data)
-    offset = int(header["_offset"])  # type: ignore[call-overload]
-    count = int(header["count"])  # type: ignore[call-overload]
+    offset = header["_offset"]
+    count = header["count"]
     columns: dict[str, bytes] = {}
     streams: dict[str, Iterator[str]] = {}
-    for column in header["columns"]:  # type: ignore[attr-defined]
+    for column in header["columns"]:
         payload = data[offset:offset + column["size"]]
         offset += column["size"]
         if column["name"] in {"names", "english"}:
@@ -255,9 +277,8 @@ def decode(data: bytes) -> Iterator[PlaceRecord]:
             columns[column["name"]] = _decompressor(column["codec"], column["name"]).decompress(payload)
         except (lzma.LZMAError, OSError, EOFError, ValueError) as error:
             raise PlaceFileError(f"damaged {column['name']} column") from error
-    precision = float(header["precision"])  # type: ignore[arg-type]
-    codes: list[str] = header["codes"]  # type: ignore[assignment]
-    countries: list[str] = header["countries"]  # type: ignore[assignment]
+    precision = header["precision"]
+    codes, countries = header["codes"], header["countries"]
     fame = columns["fame"]
     if len(fame) != count:
         raise PlaceFileError("place file columns disagree")
@@ -408,7 +429,7 @@ def build_index(data: bytes, connection: sqlite3.Connection) -> None:
         DROP TABLE staged_key;
     """)
     meta = {"index_format": str(INDEX_FORMAT), "count": str(header["count"])}
-    meta.update({str(k): str(v) for k, v in dict(header["meta"]).items()})  # type: ignore[call-overload]
+    meta.update(header["meta"])
     connection.executemany("INSERT INTO meta VALUES (?,?)", sorted(meta.items()))
     connection.commit()
 
@@ -423,8 +444,8 @@ def open_index(source: Path, cache: Path | None) -> sqlite3.Connection:
     digest = sha256(data).hexdigest()[:20]
     if cache is not None:
         target = cache / f"places-{digest}-v{INDEX_FORMAT}.sqlite3"
-        if not target.is_file():
-            try:
+        try:
+            if not target.is_file():
                 cache.mkdir(parents=True, exist_ok=True)
                 handle, temporary = tempfile.mkstemp(prefix=".places-", suffix=".sqlite3", dir=cache)
                 os.close(handle)
@@ -438,9 +459,9 @@ def open_index(source: Path, cache: Path | None) -> sqlite3.Connection:
                 finally:
                     if os.path.exists(temporary):
                         os.remove(temporary)
-            except OSError:
-                target = None  # type: ignore[assignment]
-        if target is not None and target.is_file():
+        except OSError:
+            pass  # an unwritable cache folder falls back to an index in memory
+        if target.is_file():
             connection = sqlite3.connect(f"file:{target.resolve().as_posix()}?mode=ro", uri=True)
             connection.row_factory = sqlite3.Row
             return connection

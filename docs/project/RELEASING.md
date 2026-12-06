@@ -107,8 +107,9 @@ release workflow from the previous version.
 The tag starts the release workflow. Approve the protected PyPI environments
 when GitHub requests it. The workflow must complete these outcomes:
 
-1. Build and audit the wheel and source distribution, and rebuild the data
-   packs, failing if their checksums differ from the pinned index.
+1. Run Ruff, strict mypy, and the tests under the 90% branch-coverage gate,
+   then build and audit the wheel and source distribution, and rebuild the
+   data packs, failing if their checksums differ from the pinned index.
 2. Publish `pyworldatlas` to PyPI.
 3. Create the GitHub Release with the distributions, data packs, checksums, and
    manifest.

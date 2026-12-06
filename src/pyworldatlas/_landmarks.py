@@ -16,7 +16,6 @@ class Landmarks:
 
     def __init__(self, path: Path) -> None:
         document = json.loads(lzma.decompress(path.read_bytes()))
-        self.sources: dict[str, dict[str, str]] = document["sources"]
         self.airports = tuple(
             Airport(iata, icao, name, town, country, Coordinate(lat, lon), elevation, size)
             for iata, icao, name, town, country, lat, lon, elevation, size in document["airports"]

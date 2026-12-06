@@ -38,7 +38,8 @@ from ._suggest import by_prefix, choice, closest, did_you_mean
 from .exceptions import (AmbiguousCountryError, AmbiguousPlaceError,
                          AtlasClosedError, CapitalNotFoundError,
                          CountryNotFoundError, DatasetVersionError,
-                         PackNotInstalledError, PlaceNotFoundError)
+                         MapSupportNotInstalledError, PackNotInstalledError,
+                         PlaceNotFoundError)
 from .models import (Airport, Distance, Antipode, BorderPathResult, Capital, CapitalDistance, City,
                      CityDistance, Coordinate, Country, Indicator, StatisticSeries, StatisticValue,
                      CountryMatch, CountryRanking, DatasetInfo, Flashcard, LocalizedName, Place,
@@ -146,8 +147,6 @@ class Atlas:
 
     def _country_ids(self, query: str) -> tuple[int, ...]:
         self._ensure_open()
-        if not isinstance(query, str):
-            return self._read_country_ids(query)
         ids = self._query_cache.get(query)
         if ids is None:
             if len(self._query_cache) >= 4096:
@@ -156,21 +155,10 @@ class Atlas:
         return ids
 
     def _read_country_ids(self, query: str) -> tuple[int, ...]:
-        if isinstance(query, str) and query.isascii():
+        if query.isascii():
             code_ids = self._code_ids().get(query.upper())
             if code_ids:
                 return code_ids
-        elif not isinstance(query, str):
-            code_rows = self._db.connection.execute(
-                """SELECT id FROM country
-                   WHERE upper(alpha2)=upper(?) OR upper(alpha3)=upper(?)
-                      OR numeric_code=?
-                   ORDER BY id""",
-                (query, query, query),
-            ).fetchall()
-            if code_rows:
-                return tuple(int(row[0]) for row in code_rows)
-
         for key in _name_variants(normalize_name(query)):
             name_rows = self._db.connection.execute(
                 """SELECT DISTINCT country_id FROM country_name
@@ -336,7 +324,6 @@ class Atlas:
             profile = country
         else:
             raise TypeError("country must be a country name, code, or Country")
-        from .exceptions import MapSupportNotInstalledError
         from .maps import CountryMap, MapDataError
 
         if isinstance(places, bool) or not isinstance(places, int) or places < 0:
@@ -1391,7 +1378,7 @@ class Atlas:
             population = row["population"] if row["population"] is not None else -1
             return (-score, -population, row["name"].casefold(), row["alpha2"], row["geonames_id"])
 
-        return tuple(self._city_from_row(row) for row in sorted(rows, key=rank)[:limit])
+        return tuple(city_from_row(row) for row in sorted(rows, key=rank)[:limit])
 
     def city(self, query: str, *, country: str | None = None) -> City:
         """Return one exact bundled city, optionally limited to a country.
@@ -1442,7 +1429,7 @@ class Atlas:
         if len(rows) > 1:
             options = ", ".join(f"{row['name']} ({row['alpha2']})" for row in rows[:5])
             raise AmbiguousPlaceError(f"City {query!r} is ambiguous. Specify country; matches include {options}")
-        return self._city_from_row(rows[0])
+        return city_from_row(rows[0])
 
     def coordinates(self, query: str, *, country: str | None = None) -> Coordinate:
         """Return WGS84 coordinates for an exact bundled city lookup.
@@ -1612,7 +1599,7 @@ class Atlas:
         return tuple(
             CityDistance(
                 self._load_country(int(row["country_id"])).reference(),
-                self._city_from_row(row),
+                city_from_row(row),
                 key[0],
                 unit,
             )
@@ -2118,7 +2105,6 @@ class Atlas:
         """
         if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
             raise TypeError("year must be an integer or None")
-        from .exceptions import MapSupportNotInstalledError
         from .maps import MapDataError, WorldMap
         from .maps._world import outline_database
 
@@ -2516,10 +2502,6 @@ class Atlas:
             return Coordinate(float(value[0]), float(value[1]))
         raise TypeError("place must be a city name, country or place model, Coordinate, or (latitude, longitude) tuple")
 
-    @staticmethod
-    def _city_from_row(row: sqlite3.Row) -> City:
-        return city_from_row(row)
-
     def _load_countries(self, country_ids: Iterable[int]) -> tuple[Country, ...]:
         """Return several country models, reading missing ones in bulk."""
         ids = tuple(country_ids)
@@ -2563,11 +2545,8 @@ class Atlas:
     def _load_local_names(self) -> dict[int, tuple[LocalizedName, ...]]:
         """Load local names once so collection iteration never creates an N+1 query."""
         if self._local_names_cache is None:
-            self._local_names_cache = self._read_local_names()
+            self._local_names_cache = read_local_names(self._db.connection)
         return self._local_names_cache
-
-    def _read_local_names(self) -> dict[int, tuple[LocalizedName, ...]]:
-        return read_local_names(self._db.connection)
 
     def __getitem__(self, query: str) -> Country:
         return self.country(query)

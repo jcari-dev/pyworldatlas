@@ -27,16 +27,13 @@ Create and activate a virtual environment with Python 3.10 or newer, then run:
 ```console
 python maintain.py bootstrap
 python maintain.py test
+python maintain.py quality
 python maintain.py docs
 ```
 
-Install the development-only checking tools once. They are never runtime
-dependencies; PyWorldAtlas itself uses only the Python standard library.
-
-```console
-python -m pip install -r requirements-dev.txt
-python maintain.py quality
-```
+`bootstrap` also installs the development-only checking tools from
+`requirements-dev.txt`. They are never runtime dependencies; PyWorldAtlas itself
+uses only the Python standard library.
 
 `quality` runs Ruff, strict mypy, and the test suite under branch coverage, and
 fails below 90% coverage.
@@ -52,10 +49,11 @@ Before submitting a pull request, run the complete gate:
 python maintain.py check
 ```
 
-The complete gate runs the quality checks (when the tools are installed), builds
-all four package distributions, installs the wheels in isolation, executes the
-examples, builds strict documentation and doctests, and audits release contents,
-including the `py.typed` marker.
+The complete gate runs the quality checks, builds the wheel, the source
+distribution, and every data pack, installs the wheel in isolation, executes the
+examples, renders a map offline, builds strict documentation and doctests, and
+audits release contents, including the `py.typed` marker. CI runs the same gate
+on every pull request, and the release workflow runs it again before publishing.
 
 ## Factual corrections
 

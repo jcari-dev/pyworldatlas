@@ -16,7 +16,6 @@ class Statistics:
 
     def __init__(self, path: Path) -> None:
         document = json.loads(lzma.decompress(path.read_bytes()))
-        self.snapshot: str = document["snapshot"]
         self.indicators = {
             key: Indicator(key, item["name"], item["unit"], item["code"], item["source"], item["decimals"])
             for key, item in sorted(document["indicators"].items())

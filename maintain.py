@@ -40,27 +40,18 @@ def builder_env() -> dict[str, str]:
 
 
 def bootstrap() -> None:
-    """Install the runtime, builder, release, and documentation toolchain."""
+    """Install the runtime, builder, release, checking, and documentation toolchain."""
     run([
         sys.executable, "-m", "pip", "install", "-r", "docs/requirements.txt",
-        "build>=1.2,<2", "setuptools>=77", "-e", ".", "-e", "pipeline",
+        "-r", "requirements-dev.txt", "build>=1.2,<2", "setuptools>=77", "-e", ".", "-e", "pipeline",
     ])
 
 
 def refresh() -> None:
-    stages = [
-        "Reading captured source snapshots", "Normalizing source records",
-        "Merging and applying reviewed naming overrides", "Validating normalized data",
-        "Building SQLite", "Validating SQLite", "Generating reports",
-        "Installing accepted database", "Running runtime tests",
-    ]
-    for number, label in enumerate(stages[:1], 1):
-        print(f"[{number}/9] {label} ...", flush=True)
+    print("[1/2] Build, validate, and install the dataset from captured snapshots", flush=True)
     run([sys.executable, "-m", "pyworldatlas_builder", "all"], env=builder_env())
-    for number, label in enumerate(stages[1:8], 2):
-        print(f"[{number}/9] {label} ... PASS")
     status(write=True)
-    print("[9/9] Running runtime tests ...", flush=True)
+    print("[2/2] Runtime tests", flush=True)
     run_tests()
 
 
@@ -520,8 +511,8 @@ def prepare_release(version: str, output_dir: Path | None = None) -> None:
     if re.search(heading, changelog, flags=re.MULTILINE) is None:
         raise RuntimeError(f"CHANGELOG.md has no {version} release heading")
 
-    print("[1/5] Runtime and pipeline tests")
-    run_tests()
+    print("[1/5] Lint, strict typing, and tests with coverage")
+    quality()
     print("[2/5] Build the wheel, source distribution, and data packs")
     core_wheel, core_sdist, pack_files = build_release_distributions(output_dir)
     print("[3/5] Clean installation, examples, and offline map rendering")
@@ -553,6 +544,8 @@ def prepare_release(version: str, output_dir: Path | None = None) -> None:
             for path in artifacts
         },
         "tests": "passed",
+        "lint_and_types": "passed",
+        "coverage_minimum": COVERAGE_MINIMUM,
         "wheel_smoke_test": "passed",
         "docs_html": "passed",
         "docs_doctest": "passed",
@@ -591,24 +584,20 @@ QUALITY_TOOLS = ("coverage", "mypy", "ruff")
 COVERAGE_MINIMUM = 90
 
 
-def quality(*, required: bool = False) -> bool:
+def quality() -> None:
     """Run lint, strict typing, and the tests under branch coverage.
 
-    The tools are development-only and never become runtime dependencies.
-    Returns False when they are not installed and ``required`` is False.
+    The tools are development-only and never become runtime dependencies. A
+    missing tool fails the gate instead of skipping it.
     """
     from importlib.util import find_spec
 
     missing = [tool for tool in QUALITY_TOOLS if find_spec(tool) is None]
     if missing:
-        message = (
-            f"Static checks need {', '.join(missing)}: "
+        raise RuntimeError(
+            f"Quality checks need {', '.join(missing)}: "
             "python -m pip install -r requirements-dev.txt"
         )
-        if required:
-            raise RuntimeError(message)
-        print(f"Static checks: SKIPPED ({message})")
-        return False
     run([sys.executable, "-m", "ruff", "check", "src", "tests", "maintain.py"])
     run([sys.executable, "-m", "mypy"])
     run([sys.executable, "-m", "coverage", "erase"])
@@ -620,13 +609,11 @@ def quality(*, required: bool = False) -> bool:
         sys.executable, "-m", "coverage", "report",
         f"--fail-under={COVERAGE_MINIMUM}", "--skip-covered",
     ])
-    return True
 
 
 def check() -> None:
     print("[1/4] Lint, strict typing, and tests with coverage")
-    if not quality():
-        run_tests()
+    quality()
     with tempfile.TemporaryDirectory(prefix="pyworldatlas-check-") as folder:
         print("[2/4] Build the wheel and packs, then run offline demos")
         wheel, sdist, pack_files = build_release_distributions(Path(folder) / "dist")
@@ -716,7 +703,7 @@ def main() -> int:
     elif args.command == "test":
         run_tests()
     elif args.command == "quality":
-        quality(required=True)
+        quality()
     elif args.command == "packs":
         write_pack_index()
     elif args.command == "demo":

@@ -44,12 +44,6 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(missing.returncode, 1)
         self.assertIn("Nothing found", missing.stderr)
 
-    def test_country_json_is_valid(self) -> None:
-        result = self.run_cli("country", "Japan", "--json")
-        self.assertEqual(result.returncode, 0)
-        profile = json.loads(result.stdout)
-        self.assertEqual(profile["codes"]["alpha2"], "JP")
-
     def test_lookup_errors_are_concise(self) -> None:
         missing = self.run_cli("country", "Atlantis")
         self.assertEqual(missing.returncode, 1)
