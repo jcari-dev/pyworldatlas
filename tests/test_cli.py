@@ -9,6 +9,7 @@ import unittest
 
 from pack_fixtures import installed_packs
 
+from pyworldatlas import __version__
 from pyworldatlas.__main__ import main
 
 
@@ -26,7 +27,7 @@ class CommandLineTests(unittest.TestCase):
     def test_version_and_country_summary_are_readable(self) -> None:
         version = self.run_cli("--version")
         self.assertEqual(version.returncode, 0)
-        self.assertEqual(version.stdout.strip(), "PyWorldAtlas 0.13.1")
+        self.assertEqual(version.stdout.strip(), f"PyWorldAtlas {__version__}")
 
         country = self.run_cli("country", "JP")
         self.assertEqual(country.returncode, 0)
