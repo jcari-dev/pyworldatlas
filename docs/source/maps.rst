@@ -38,7 +38,7 @@ local HTML document and opens that file.
 .. container:: atlas-map-showcase
 
    .. image:: /_static/iceland-rotation.gif
-      :alt: Animated PyWorldAtlas Standard 3D elevation map of Iceland
+      :alt: The Standard 3D map of Iceland turning a full circle, with Reykjavík labeled and rivers, towns, mountains, water and ice, and landmarks marked
 
    .. container:: atlas-map-showcase-copy
 
