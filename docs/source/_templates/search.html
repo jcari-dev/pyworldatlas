@@ -1,0 +1,7 @@
+{% extends "!search.html" %}
+
+{#- The theme's search page has no main heading; screen readers navigate by it. -#}
+{% block body %}
+  <h1 class="visually-hidden">Search</h1>
+  {{ super() }}
+{% endblock %}
