@@ -1173,6 +1173,19 @@
   border-color: #286f69;
 }
 
+/* The narrow-screen menu toggle is a button; it keeps the look of the theme's icon. */
+.wy-nav-top button.atlas-menu-toggle {
+  float: left;
+  margin: 0;
+  padding: 0;
+  padding-top: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 30px;
+  cursor: pointer;
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;

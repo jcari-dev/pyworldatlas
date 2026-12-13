@@ -64,3 +64,11 @@
 {% block menu %}
   {{ super()|replace('<p class="caption" role="heading">', '<p class="caption" role="heading" aria-level="2">') }}
 {% endblock %}
+
+{#- The theme's menu toggle for narrow screens is an <i> icon, which a keyboard
+    cannot reach and a screen reader cannot name; this button looks the same,
+    and the theme's own click handler (on data-toggle) still opens the menu. -#}
+{% block mobile_nav %}
+  <button type="button" data-toggle="wy-nav-top" class="fa fa-bars atlas-menu-toggle" aria-label="Menu"></button>
+  <a href="{{ pathto(master_doc) }}">{{ project }}</a>
+{% endblock %}
