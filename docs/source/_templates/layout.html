@@ -59,3 +59,8 @@
   <span id="main-content" tabindex="-1"></span>
   {{ super() }}
 {% endblock %}
+
+{#- The sidebar captions have role="heading" without the aria-level that ARIA requires. -#}
+{% block menu %}
+  {{ super()|replace('<p class="caption" role="heading">', '<p class="caption" role="heading" aria-level="2">') }}
+{% endblock %}
