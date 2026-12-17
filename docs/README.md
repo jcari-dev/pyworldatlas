@@ -1,6 +1,6 @@
 # Documentation development
 
-PyWorldAtlas supports Python 3.10 through 3.14. Documentation dependencies use
+PyWorldAtlas supports Python 3.10 through 3.15. Documentation dependencies use
 interpreter-specific pins because Sphinx 8.2 and newer require Python 3.11:
 
 - Python 3.10 uses Sphinx 8.1.3.

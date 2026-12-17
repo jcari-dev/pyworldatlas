@@ -3,7 +3,7 @@
 > Offline world atlas for Python: 248 countries, 11 million places, statistics since 1960, and 3D maps, with zero dependencies. Built for low-cost computers with 512 MB of memory, such as a Raspberry Pi Zero 2 W; the core installs in under a minute on slow 3G.
 
 [![PyPI](https://img.shields.io/pypi/v/pyworldatlas.svg?label=PyPI&color=287aa3)](https://pypi.org/project/pyworldatlas/)
-[![Python 3.10–3.14](https://img.shields.io/badge/Python-3.10%E2%80%933.14-3776ab)](https://www.python.org/)
+[![Python 3.10–3.15](https://img.shields.io/badge/Python-3.10%E2%80%933.15-3776ab)](https://www.python.org/)
 [![CI](https://github.com/jcari-dev/pyworldatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/jcari-dev/pyworldatlas/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-online-317f78)](https://jcari-dev.github.io/pyworldatlas-documentation/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-607087)](https://github.com/jcari-dev/pyworldatlas/blob/main/LICENSE) [![Data: CC BY 4.0 and others](https://img.shields.io/badge/data-CC%20BY%204.0%20%2B%20others-607087)](https://github.com/jcari-dev/pyworldatlas/blob/main/THIRD_PARTY_NOTICES.md)
@@ -17,7 +17,7 @@
 No install: open the [browser playground](https://jcari-dev.github.io/pyworldatlas-documentation/playground.html), type a
 country or place, take a quiz, or run a ready-made program.
 
-Or install it (Python 3.10 to 3.14, nothing else needed):
+Or install it (Python 3.10 to 3.15, nothing else needed):
 
 ```console
 python -m pip install pyworldatlas

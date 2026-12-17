@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.2
+
+Python 3.15.
+
+- **New:** Python 3.15 is supported and tested on Linux, Windows, and macOS,
+  next to 3.10 through 3.14.
+
 ## 0.13.1
 
 A fix for printing results on Windows.

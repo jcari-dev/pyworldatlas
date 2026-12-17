@@ -1,5 +1,5 @@
 {
-  "library_version": "0.13.1",
+  "library_version": "0.13.2",
   "schema_version": 8,
   "dataset_version": "2026.10.27.1",
   "milestones": [
@@ -238,7 +238,7 @@
       "TV",
       "UM"
     ],
-    "database_sha256": "50129b234f2881807c66c4dae9e496415302d890913c144da2f5a3143a5a0a5c",
+    "database_sha256": "ae0be08b03051700a7f3aa7fe38d9b558a6e5092ed3f73848cce91018356f901",
     "validation": "PASS"
   }
 }
