@@ -28,7 +28,7 @@ stays available for existing `pyworldatlas` 0.9.x installs, which pin it.
 ## One-time repository setup
 
 The canonical source repository is `jcari-dev/pyworldatlas`. Pushes and pull
-requests to `main` run CI on Python 3.10 through 3.14, plus the complete wheel,
+requests to `main` run CI on Python 3.10 through 3.15, plus the complete wheel,
 example, map-rendering, and documentation gate on Python 3.12.
 
 Create one protected GitHub environment named `pypi`. Requiring maintainer
@@ -59,16 +59,17 @@ workflow** and choose that branch under **Use workflow from**. Do not run it fro
 `main` while `main` holds unreleased work. The workflow also refuses to deploy
 when the source version is not on PyPI.
 
-## Prepare version 0.9.5
+## Prepare a version
 
+Replace `VERSION` with the new number, such as `0.13.2`, in every command below.
 From the repository root on a focused release branch:
 
 ```console
 python maintain.py bootstrap
-python maintain.py prepare-release 0.9.5
+python maintain.py prepare-release VERSION
 git status
 git add -A
-git commit -m "Prepare PyWorldAtlas 0.9.5"
+git commit -m "Prepare PyWorldAtlas VERSION"
 git push -u origin HEAD
 ```
 
@@ -81,7 +82,7 @@ upload dialog, or file preview holding it. A separate ignored output directory
 can also be used:
 
 ```console
-python maintain.py prepare-release 0.9.5 --output-dir build/release-dist
+python maintain.py prepare-release VERSION --output-dir build/release-dist
 ```
 
 ## Tag and publish
@@ -92,10 +93,10 @@ command separately and stop immediately if any command fails:
 ```console
 git switch main
 git pull --ff-only origin main
-python maintain.py prepare-release 0.9.5
+python maintain.py prepare-release VERSION
 git status
-git tag -a v0.9.5 -m "Release 0.9.5"
-git push origin v0.9.5
+git tag -a vVERSION -m "Release VERSION"
+git push origin vVERSION
 ```
 
 Before creating the tag, the release command must finish successfully and
