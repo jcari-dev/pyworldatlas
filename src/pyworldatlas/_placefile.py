@@ -32,6 +32,7 @@ import tempfile
 from typing import TypedDict
 
 from ._normalization import normalize_name
+from .database import Connection
 
 MAGIC = b"PWPL"
 FORMAT = 1
@@ -434,18 +435,26 @@ def build_index(data: bytes, connection: sqlite3.Connection) -> None:
     connection.commit()
 
 
-def open_index(source: Path, cache: Path | None) -> sqlite3.Connection:
+def open_index(source: Path, cache: Path | None, digest: str | None = None) -> sqlite3.Connection:
     """Return a read-only connection to the index of a place file.
 
     The index is built once and kept in ``cache`` under the file's checksum.
     When ``cache`` is ``None`` or cannot be written, it is built in memory.
+
+    ``digest`` is the file's SHA-256 checksum when the caller already knows
+    it, as an installed pack does. The file is then read only when its index
+    has to be built, not every time the index is opened.
     """
-    data = source.read_bytes()
-    digest = sha256(data).hexdigest()[:20]
+    data: bytes | None = None
+    if digest is None:
+        data = source.read_bytes()
+        digest = sha256(data).hexdigest()
     if cache is not None:
-        target = cache / f"places-{digest}-v{INDEX_FORMAT}.sqlite3"
+        target = cache / f"places-{digest[:20]}-v{INDEX_FORMAT}.sqlite3"
         try:
             if not target.is_file():
+                if data is None:
+                    data = source.read_bytes()
                 cache.mkdir(parents=True, exist_ok=True)
                 handle, temporary = tempfile.mkstemp(prefix=".places-", suffix=".sqlite3", dir=cache)
                 os.close(handle)
@@ -462,11 +471,13 @@ def open_index(source: Path, cache: Path | None) -> sqlite3.Connection:
         except OSError:
             pass  # an unwritable cache folder falls back to an index in memory
         if target.is_file():
-            connection = sqlite3.connect(f"file:{target.resolve().as_posix()}?mode=ro", uri=True)
+            connection = sqlite3.connect(
+                f"file:{target.resolve().as_posix()}?mode=ro", uri=True, factory=Connection
+            )
             connection.row_factory = sqlite3.Row
             return connection
-    connection = sqlite3.connect(":memory:")
-    build_index(data, connection)
+    connection = sqlite3.connect(":memory:", factory=Connection)
+    build_index(data if data is not None else source.read_bytes(), connection)
     connection.row_factory = sqlite3.Row
     return connection
 

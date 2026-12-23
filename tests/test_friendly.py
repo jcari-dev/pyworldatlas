@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import sqlite3
+import tempfile
+import threading
 import unittest
 
 from pack_fixtures import installed_packs
@@ -84,6 +87,27 @@ class FriendlyAtlasTests(unittest.TestCase):
         )
         with self.assertRaises(TypeError):
             self.atlas.quiz(3)  # type: ignore[arg-type]
+
+
+class OtherThreadTests(unittest.TestCase):
+    def test_using_an_atlas_from_another_thread_says_what_to_do(self) -> None:
+        caught: list[BaseException] = []
+
+        def ask(atlas: Atlas, question: str) -> None:
+            try:
+                atlas.country("Japan") if question == "country" else atlas.search_places("Oslo")
+            except sqlite3.ProgrammingError as error:
+                caught.append(error)
+
+        with tempfile.TemporaryDirectory() as folder, Atlas(data_dir=folder) as atlas:
+            atlas.search_places("Oslo")  # open the place index in this thread
+            for question in ("country", "place"):
+                worker = threading.Thread(target=ask, args=(atlas, question))
+                worker.start()
+                worker.join()
+        self.assertEqual(len(caught), 2)
+        for error in caught:
+            self.assertIn("create one Atlas in each thread", str(error))
 
 
 if __name__ == "__main__":
