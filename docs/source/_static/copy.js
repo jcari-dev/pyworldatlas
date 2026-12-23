@@ -84,9 +84,33 @@
     block.append(button);
   }
 
+  // A code block wider than the page scrolls sideways. Without a tab stop a
+  // keyboard cannot scroll it, so only the blocks that scroll get one.
+  function markScrollable() {
+    document.querySelectorAll(".rst-content pre").forEach((pre) => {
+      if (pre.scrollWidth > pre.clientWidth + 1) {
+        pre.setAttribute("tabindex", "0");
+        // A group, not a region: a page with many code blocks would otherwise
+        // gain that many landmarks with one name.
+        pre.setAttribute("role", "group");
+        pre.setAttribute("aria-label", "Code example, scrolls sideways");
+      } else if (pre.getAttribute("aria-label") === "Code example, scrolls sideways") {
+        pre.removeAttribute("tabindex");
+        pre.removeAttribute("role");
+        pre.removeAttribute("aria-label");
+      }
+    });
+  }
+
   function start() {
     document.querySelectorAll(".rst-content div.highlight").forEach(addButton);
     document.querySelectorAll(".rst-content .atlas-try-these div.highlight").forEach(addTryLink);
+    markScrollable();
+    let waiting = 0;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(waiting);
+      waiting = window.setTimeout(markScrollable, 150);
+    });
   }
 
   if (document.readyState === "loading") {

@@ -1430,6 +1430,38 @@ footer .rst-content {
   color: #49545d;
 }
 
+/* A link inside a sentence must not be told apart by color alone. */
+footer p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The arrows that open and close a menu section were 11 by 18 pixels. They
+   keep their look and gain an area of at least 24 by 24 pixels to click or
+   tap, with room to spare when the page is zoomed. */
+.wy-menu-vertical li button.toctree-expand {
+  min-width: 25px;
+  min-height: 25px;
+  /* Centered on its 18-pixel line, so it stays inside its own menu row. */
+  margin: -3.5px 0 -3.5px -1.7em;
+  text-align: center;
+}
+
+/* On a narrow screen the index puts one short link under another. Each gets
+   enough height to tap without hitting its neighbour. */
+.rst-content table.indextable li > a,
+.rst-content .genindex-jumpbox a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
+/* A code block that scrolls sideways can be reached and scrolled by keyboard. */
+.rst-content pre[tabindex="0"]:focus-visible {
+  outline: 2px solid #3981a5;
+  outline-offset: -2px;
+}
+
 .rst-content .note .admonition-title,
 .rst-content .seealso .admonition-title {
   background: #1c5674;

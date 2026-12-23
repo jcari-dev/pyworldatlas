@@ -20,7 +20,7 @@ keeps that session alive while you explore.
        </div>
      </div>
 
-     <div class="atlas-runtime-facts" aria-label="Playground runtime">
+     <div class="atlas-runtime-facts" role="group" aria-label="Playground runtime">
        <span>Python <strong data-role="python-version">starting</strong></span>
        <span>PyWorldAtlas <strong data-role="library-version">0.13.2</strong></span>
        <span>Dataset <strong data-role="dataset-version">bundled</strong></span>
@@ -29,7 +29,7 @@ keeps that session alive while you explore.
 
      <section class="atlas-explore" aria-labelledby="atlas-explore-title">
        <h3 id="atlas-explore-title" class="atlas-control-label">Look up anything</h3>
-       <form class="atlas-explore-form" data-role="explore-form" role="search">
+       <form class="atlas-explore-form" data-role="explore-form" role="search" aria-labelledby="atlas-explore-title">
          <label class="visually-hidden" for="atlas-explore-query">A country, city, mountain, lake, or landmark</label>
          <input id="atlas-explore-query" data-role="explore-query" type="search" autocomplete="off"
                 placeholder="Try Japan, Everest, or Lake Titicaca" disabled>
