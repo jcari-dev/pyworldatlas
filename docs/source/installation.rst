@@ -8,7 +8,7 @@ dependencies and needs no API key.
 Requirements
 ------------
 
-- Python 3.10 through 3.14.
+- Python 3.10 through 3.15.
 - No third-party runtime packages for the core atlas.
 - No API key or network access after installation.
 
@@ -117,7 +117,7 @@ Test the exact release artifact without consulting a package index:
 
 .. code-block:: console
 
-   python -m pip install --no-index --no-deps dist/pyworldatlas-0.13.1-py3-none-any.whl
+   python -m pip install --no-index --no-deps dist/pyworldatlas-0.13.2-py3-none-any.whl
 
 Verify the installation
 -----------------------
@@ -126,7 +126,7 @@ Verify the installation
 
    >>> import pyworldatlas
    >>> pyworldatlas.__version__
-   '0.13.1'
+   '0.13.2'
    >>> from pyworldatlas import Atlas
    >>> with Atlas() as atlas:
    ...     print(atlas.country("DO").capital.name)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyworldatlas"
-version = "0.13.1"
+version = "0.13.2"
 description = "Offline world atlas for Python: 248 countries, 11 million places, statistics since 1960, and 3D maps, with zero dependencies"
 keywords = ["atlas", "classroom", "countries", "education", "gazetteer", "geography", "learning", "maps", "offline", "places", "quiz", "statistics", "sunrise", "world-data"]
 readme = "README.md"
@@ -28,6 +28,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Operating System :: OS Independent",
   "Topic :: Education",
   "Topic :: Scientific/Engineering :: GIS",
