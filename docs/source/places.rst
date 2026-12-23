@@ -28,6 +28,12 @@ add every other place in the GeoNames gazetteer. All searches run offline.
    >>> str(atlas.place("Lake Titicaca"))
    'Lake Titicaca, lake (BO)'
 
+``name`` is the name as GeoNames records it, and ``english_name`` gives the
+usual English name. Each place carries one country code, also from GeoNames. A
+place that crosses a border, such as Lake Titicaca, still shows only that one
+code. The code is a label from the source, not a statement about who the place
+belongs to.
+
 Searching by name
 -----------------
 
@@ -100,10 +106,11 @@ closer place can exist.
 What is in the school atlas
 ---------------------------
 
-Places are ranked by educational value using only signals in the data: what a
-place is, how big or high it is, and how widely it is known (named in other
-writing systems and languages, with an English Wikipedia article). The school
-atlas holds:
+Places are chosen by how widely they are known, using only signals in the
+data: what a place is, how big or high it is, and whether it is named in other
+writing systems and languages or has an English Wikipedia article. These
+signals lean toward places known in English. A place left out is not less
+important, and the packs below add the rest. The school atlas holds:
 
 - every country, territory, state, and province, every capital and regional
   seat, the continents, oceans, and seas;

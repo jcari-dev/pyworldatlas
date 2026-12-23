@@ -1,8 +1,8 @@
 Glossary
 ========
 
-Short meanings for the words these docs use. Across the guides, a word with a
-dotted underline links here, and pointing at it shows its meaning.
+Short meanings for the words these docs use. Across the guides, glossary words
+are links. Follow one to read its meaning here.
 
 .. glossary::
    :sorted:

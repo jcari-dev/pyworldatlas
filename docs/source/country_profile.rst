@@ -267,6 +267,7 @@ from silently changing a shared geographic record. Use :meth:`Country.to_dict
    are source metadata rather than legal-language claims. ``observed_timezones``
    contains zones seen on bundled places, while ``timezones`` is the captured
    country-level timezone table.
-   The public model does not expose an entity-recognition or legal-status
-   classification. The words *country* and *area* follow the documented source
-   scope.
+   The atlas has 248 profiles: the countries and areas on the United Nations
+   M49 list. A place that is not on that list has no profile. Method names say
+   *country* for short. PyWorldAtlas does not say whether any place is or is
+   not a country, or what legal status it has.

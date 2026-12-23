@@ -47,7 +47,7 @@ Find the right object
 How to read an entry
 --------------------
 
-Each blue heading is a public Python signature. A **property** is read as an
+Each entry starts with a heading in code type: the public Python signature. A **property** is read as an
 attribute, such as ``country.flag``. A **method** is called, such as
 ``country.name_in("ja")``. Text after the colon is the return type; ``| None``
 means the value may be unavailable in the bundled source layer.

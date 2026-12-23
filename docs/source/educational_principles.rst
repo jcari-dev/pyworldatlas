@@ -99,9 +99,9 @@ of interpretation, pacing, and assessment.
 Community and corrections
 -------------------------
 
-Factual corrections are welcome when they identify the affected field and
-record, proposed value, dependable source, source date, and reason for the
-change. Respect is required throughout the project. Hateful, harassing,
+Found a mistake? Please tell us. It helps to say which country and field, what
+the value should be, and a dependable source with its date. Everyone is
+welcome here, and we ask everyone to be kind. Hateful, harassing,
 threatening, demeaning, or discriminatory content is not accepted.
 
 Policy enforcement

@@ -15,8 +15,8 @@ A lesson in 15 minutes
    * - Minutes
      - Activity
    * - 0 to 3
-     - Everyone opens the :doc:`playground` and types their own country or
-       town into **Look up anything**.
+     - Everyone opens the :doc:`playground` and types a place they care about
+       into **Look up anything**: a town, a country, a mountain, or a lake.
    * - 3 to 8
      - Run the class quiz below and answer together. Every screen shows the
        same questions in the same order.
@@ -69,11 +69,11 @@ continent or region with ``continent`` or ``region``.
 More activities
 ---------------
 
-- **Which is higher?** :meth:`~pyworldatlas.Atlas.quiz` asks about
-  famous mountains, islands, and lakes: "Which is higher: Mont Blanc or
-  Denali?" (:doc:`learning`).
-- **Why seasons happen.** Compare the length of the same day in Oslo and Cape
-  Town, then in June (:doc:`sun`).
+- **Which is higher?** :meth:`~pyworldatlas.Atlas.quiz` asks about famous
+  mountains, islands, and lakes, such as which of two mountains is higher
+  (:doc:`learning`).
+- **Why seasons happen.** Compare how long a December day is in Oslo and in
+  Cape Town. Then try a June day (:doc:`sun`).
 - **Dig through the Earth.** Find what is on the other side of the planet from
   your town, and notice how often it is ocean (:doc:`learning`).
 - **How has the world changed?** Follow electricity, internet use, or life
@@ -88,7 +88,8 @@ Classrooms without internet
 
 Install PyWorldAtlas once, then everything runs offline. To give a whole room
 the optional packs without downloading them on every computer, download a
-``.pack`` file once, copy it on a USB stick, and install it on each computer:
+``.pack`` file once from the project's GitHub releases page, copy it to a USB
+stick, and install it on each computer:
 
 .. code-block:: console
 
@@ -107,3 +108,9 @@ What you can rely on
 - The documentation, maps, and playground are built to be used with a
   keyboard and screen reader; each 3D map includes a plain-language
   description.
+
+Where to go next
+----------------
+
+Try the six :doc:`quests` with your class, print the :doc:`cheatsheet` for the
+wall, or pick a ready-made program from :doc:`recipes`.

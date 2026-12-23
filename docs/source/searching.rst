@@ -47,8 +47,9 @@ Ranked search
 City-name search
 ----------------
 
-:meth:`~pyworldatlas.Atlas.search_cities` performs ranked partial-name lookup
-over the 6,265 bundled populated places. Add a country when a lesson or
+:meth:`~pyworldatlas.Atlas.search_cities` searches the 6,265 built-in cities by
+part of a name. These are cities of 100,000 people or more, plus capitals. To
+search all 200,000 built-in places, see :doc:`places`. Add a country when a lesson or
 application has a known scope:
 
 .. doctest::

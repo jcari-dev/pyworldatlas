@@ -5,7 +5,8 @@ Sun and seasons
 high the sun climbs at noon, for any place and any date, with no internet and
 no extra data. It uses the NOAA solar position equations, which agree with
 almanac times to about a minute between latitudes 72° north and south. Times
-are in UTC.
+are in UTC, the world's reference clock. Add or subtract your time zone to get
+the time on a local clock.
 
 .. admonition:: In 30 seconds
    :class: atlas-quick

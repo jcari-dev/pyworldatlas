@@ -33,9 +33,10 @@ installed version:
 Optional data packs
 -------------------
 
-The core package is complete on its own. Packs add more data, each installed
-once with ``pyworldatlas get NAME`` and checked against a SHA-256 checksum
-pinned in the library. ``pyworldatlas packs`` lists what is installed.
+The core package is complete on its own. Packs add more data. Install each one
+once with ``pyworldatlas get NAME``. The atlas checks every download against a
+known fingerprint (a SHA-256 checksum), so you get exactly the file that was
+published. ``pyworldatlas packs`` lists what is installed.
 
 .. list-table::
    :header-rows: 1

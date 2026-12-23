@@ -6,6 +6,11 @@ relationships. It supports immediate neighbors, shared neighbors, shortest
 paths, connected land regions, and countries or areas with no accepted land
 border. Every operation works from the bundled SQLite database.
 
+The graph shows what two named sources record, GeoNames and Natural Earth. It
+is for learning how places connect. It does not say who owns any land, and it
+takes no side where a border or a place's status is disputed. Other
+institutions may use different conventions.
+
 API at a glance
 ---------------
 
@@ -182,9 +187,13 @@ Data policy
 
 The automatic acceptance rule requires agreement between the pinned GeoNames
 neighbor field and shared polygon segments derived from Natural Earth 1:50m map
-units. The current snapshots agree on 315 relationships. Six differences are
-recorded in ``build_data/reviewed/border_decisions.csv``; four are included and
-two are excluded, producing 319 accepted relationships in total.
+units. The current snapshots agree on 315 relationships. The two sources differ
+on six pairs, and each one is decided by a written rule. Four are included
+because one source records the relationship: China and Hong Kong, China and
+Macao, Spain and Gibraltar, and Spain and Morocco. Two are left out because
+Natural Earth shows no shared land segment: Albania and Serbia, and Cuba and
+the United States. That makes 319 relationships in total. The file
+``build_data/reviewed/border_decisions.csv`` gives the reason for each.
 
 This graph is an attributed source convention for educational topology. Other
 institutions may use different conventions. Exceptional decisions remain

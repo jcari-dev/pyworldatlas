@@ -3,7 +3,7 @@ Local names and writing systems
 
 PyWorldAtlas can show every bundled country or area in English and in one
 selected local language. Names remain ordinary Unicode strings, so Arabic,
-Arabic, Devanagari, Japanese, Cyrillic, and Latin text work offline without a
+Devanagari, Japanese, Cyrillic, and Latin text work offline without a
 translation service.
 
 Coverage at a glance
@@ -69,8 +69,8 @@ form:
    >>> len(atlas.countries_with_formal_names())
    240
 
-Eight areas outside the captured English formal-name source intersection return
-``None``. A false ``has_distinct_formal_name`` therefore does not by itself mean
+Eight areas have no formal name in the sources, so ``formal_name`` is ``None``
+for them. A false ``has_distinct_formal_name`` therefore does not by itself mean
 that a profile is covered; inspect ``formal_name`` when the distinction matters.
 
 Start with one country

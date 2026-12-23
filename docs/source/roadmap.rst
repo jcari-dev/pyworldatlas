@@ -19,7 +19,7 @@ public API until it is implemented, tested, documented, and published.
 
       .. rubric:: Next milestone
 
-      **0.14** adds generated reference entries for every country, place,
+      **0.14**, the encyclopedia, adds generated reference entries for every country, place,
       and landmark, and an offline site export.
 
    .. container:: atlas-card atlas-card-gold
@@ -99,6 +99,14 @@ public API until it is implemented, tested, documented, and published.
    * - 0.13.0
      - Complete
      - One naming style, readable results, help, world maps, and friendlier docs
+     - Published
+   * - 0.13.1
+     - Complete
+     - Printing results on Windows
+     - Published
+   * - 0.13.2
+     - Complete
+     - Python 3.15 and a quicker start with the place packs
      - Published
    * - 0.14.0
      - Planned

@@ -236,10 +236,10 @@ visualizations and are not suitable for navigation or site-level elevation
 decisions.
 
 Climate coloring uses the pinned Beck et al. 1991–2020 Köppen-Geiger raster.
-Outlines and river centerlines use generalized Natural Earth data. The outline
-supports visualization only: PyWorldAtlas does not expose boundary coordinates,
-GeoJSON, point-in-country tests, or legal boundary claims through the public
-API. Small islands and narrow coastlines can be visibly generalized at the
+Outlines and river lines are drawn as Natural Earth publishes them, in
+simplified form. They are for looking at, not for measuring. PyWorldAtlas takes
+no position on any boundary or status. The public API does not offer boundary
+coordinates, GeoJSON, or point-in-country tests. Small islands and narrow coastlines can be visibly generalized at the
 selected elevation resolution.
 
 See :doc:`data_sources`, :doc:`data_quality`, and :doc:`educational_principles`

@@ -1,10 +1,10 @@
 Learning activities
 ===================
 
-PyWorldAtlas turns the reviewed offline atlas into a small geography lab.
-Every activity below is deterministic, works without an API key, and keeps the
-underlying country, city, coordinate, and source objects available for deeper
-exploration.
+PyWorldAtlas is a small geography lab that works offline. Every activity below
+gives the same answer each time you run it, and needs no account or key. When
+you want to dig deeper, the countries, cities, and coordinates behind each
+answer are there to explore.
 
 .. admonition:: In 30 seconds
    :class: atlas-quick

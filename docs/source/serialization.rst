@@ -101,6 +101,8 @@ nearby-city results serialize recursively:
    >>> json.loads(nearby_city.to_json())["city"]["name"]
    'Santo Domingo Este'
 
+Kingston here is the capital of Norfolk Island, not Kingston in Jamaica.
+
 Border paths
 ------------
 

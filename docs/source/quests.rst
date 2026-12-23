@@ -22,7 +22,7 @@ Hint: ``atlas.border_path()``
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 1</summary>
 
 .. rst-class:: atlas-try-these
 
@@ -44,7 +44,7 @@ Hint: ``atlas.capitals_near()``
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 2</summary>
 
 .. rst-class:: atlas-try-these
 
@@ -62,11 +62,12 @@ Hint: ``atlas.capitals_near()``
 
 On 21 June, how much longer is the day in Reykjavik than in Lima?
 
-Hint: ``atlas.sun()`` with a :term:`latitude` and :term:`longitude`
+Hint: ``atlas.sun()`` with a :term:`latitude` and :term:`longitude`. Reykjavik
+is at 64.15, -21.94 and Lima is at -12.05, -77.04.
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 3</summary>
 
 .. rst-class:: atlas-try-these
 
@@ -95,7 +96,7 @@ Hint: ``atlas.rank()``
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 4</summary>
 
 .. rst-class:: atlas-try-these
 
@@ -104,7 +105,8 @@ Hint: ``atlas.rank()``
    >>> print(atlas.rank("highest_elevation", region="Western Europe", limit=1)[0])
    #1 France: 4,810 m
 
-That is Mont Blanc, on the border of France and Italy.
+That is Mont Blanc, in the Alps. France and Italy describe the border near the
+summit differently, and the atlas shows what its source records.
 
 .. raw:: html
 
@@ -119,7 +121,7 @@ Hint: ``atlas.countries()`` with ``land_borders=False``
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 5</summary>
 
 .. rst-class:: atlas-try-these
 
@@ -142,7 +144,7 @@ Hint: ``atlas.antipode()`` finds the :term:`antipode`
 
 .. raw:: html
 
-   <details class="atlas-answer"><summary>Show the answer</summary>
+   <details class="atlas-answer"><summary>Show the answer to quest 6</summary>
 
 .. rst-class:: atlas-try-these
 

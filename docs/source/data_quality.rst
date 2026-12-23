@@ -200,21 +200,23 @@ Interpretation cautions
 - Population fields are source snapshots rather than a synchronized census.
 - Total area uses the structured Factbook value when available and the captured
   GeoNames value as an explicit fallback for profiles outside that intersection.
-- Release 0.1.0 selects one GeoNames primary capital per country; nuanced
-  multi-capital roles arrive later.
+- Each profile has at most one capital: the one GeoNames marks as primary.
+  Countries with more than one capital are not yet shown in full, and other
+  institutions may name a different capital.
 - Seven areas have no usable primary-capital record in the current source
   intersection, so their capital is ``None``.
 - GeoNames-only identities outside the captured UN M49 scope are excluded.
   This is a source-scope decision.
-- The public model does not expose an entity-recognition or legal-status
-  classification.
+- The package does not say which places are recognized as countries, or what
+  legal status any place has.
 - Anthem records contain titles only. Lyrics, audio, contributor credits, and
   adoption histories are not bundled.
 - Motto coverage is intentionally partial. A missing motto means no statement
   entered the reviewed layer; it is not a claim that no motto exists.
 - Language metadata records associations captured by GeoNames. They are not
   legal determinations of official-language status.
-- Border relationships are topological claims, not boundary geometry. Border
+- Border relationships say only that two records touch by land in the
+  sources. They are not boundary lines. Border
   length, public boundary geometry, GeoJSON, and point-in-country lookup remain
   outside this release. Optional maps use generalized outlines only as a
   private display layer.
