@@ -14,6 +14,9 @@
   {%- if pagename == master_doc -%}
     {%- set page_description = seo_description -%}
     {%- set page_title = "PyWorldAtlas | Offline World Geography for Python" -%}
+  {%- elif page_summary -%}
+    {%- set page_description = page_summary -%}
+    {%- set page_title = (title|striptags ~ " | PyWorldAtlas") -%}
   {%- else -%}
     {%- set page_description = (title|striptags ~ " in PyWorldAtlas, the offline Python package for country profiles, physical geography, cities, distances, and classroom learning.") -%}
     {%- set page_title = (title|striptags ~ " | PyWorldAtlas") -%}

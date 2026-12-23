@@ -1,4 +1,7 @@
+from datetime import datetime, timezone
+import os
 from pathlib import Path
+import time
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape
 
@@ -96,6 +99,11 @@ rst_prolog = """
 exclude_patterns = ["_build"]
 
 
+# Generated tables that are linked from the guides but are not worth a search result.
+SITEMAP_EXCLUDED = frozenset({"_generated/project_status"})
+DESCRIPTION_LIMIT = 155
+
+
 def _write_sitemap(app, exception):
     """Write a sitemap containing every successfully built documentation page."""
 
@@ -107,8 +115,16 @@ def _write_sitemap(app, exception):
         if docname == "index"
         else urljoin(html_baseurl, app.builder.get_target_uri(docname))
         for docname in sorted(app.env.found_docs)
+        if docname not in SITEMAP_EXCLUDED
     ]
-    entries = "\n".join(f"  <url><loc>{escape(url)}</loc></url>" for url in urls)
+    # The site is rebuilt and deployed as a whole with each release, so every
+    # page carries the build date. SOURCE_DATE_EPOCH keeps builds reproducible.
+    built = datetime.fromtimestamp(
+        int(os.environ.get("SOURCE_DATE_EPOCH", time.time())), tz=timezone.utc
+    ).date().isoformat()
+    entries = "\n".join(
+        f"  <url><loc>{escape(url)}</loc><lastmod>{built}</lastmod></url>" for url in urls
+    )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -226,11 +242,24 @@ def _write_llms_files(app, exception):
     )
 
 
+def _shorten(text, limit=DESCRIPTION_LIMIT):
+    """Cut text at a word boundary so it fits a search-result description."""
+
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
 def _set_page_url(app, pagename, templatename, context, doctree):
-    """Use the site root as the canonical URL for the documentation home page."""
+    """Set the home page's canonical URL and each guide's own description."""
 
     if pagename == "index":
         context["pageurl"] = html_baseurl
+    elif doctree is not None:
+        # A guide is described by its own opening paragraph, not a shared sentence.
+        summary = _first_paragraph(doctree)
+        if summary:
+            context["page_summary"] = _shorten(summary)
 
 
 def _glossary_hover_titles(app, doctree, docname):
