@@ -152,6 +152,20 @@ def pack_path(name: str, path: str | Path | None = None) -> Path | None:
     return None
 
 
+def _file_checksum(folder: Path, member: str) -> str | None:
+    """Return the SHA-256 checksum an installed pack recorded for one of its files.
+
+    The checksum was verified when the pack was installed. ``None`` means the
+    pack's manifest does not list a usable checksum for ``member``.
+    """
+    manifest = _read_manifest(folder)
+    files = manifest.get("files") if manifest else None
+    digest = files.get(member) if isinstance(files, dict) else None
+    if isinstance(digest, str) and len(digest) == 64 and all(c in "0123456789abcdef" for c in digest):
+        return digest
+    return None
+
+
 def _file_sha256(path: Path) -> str:
     digest = sha256()
     with path.open("rb") as handle:

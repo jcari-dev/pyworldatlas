@@ -1615,13 +1615,19 @@ class Atlas:
         """Open the place indexes once: the school atlas plus any installed place packs."""
         self._ensure_open()
         if self._place_indexes is None:
-            sources = [Path(__file__).resolve().parent / "data" / "places.pwpl"]
+            # A pack records the checksum of each file it installs, so a pack's
+            # index is found without reading its place file again (up to 44 MB).
+            sources: list[tuple[Path, str | None]] = [
+                (Path(__file__).resolve().parent / "data" / "places.pwpl", None)
+            ]
             for name in self.PLACE_PACKS:
                 folder = packs.pack_path(name, self._data_dir)
                 if folder is not None and (folder / "places.pwpl").is_file():
-                    sources.append(folder / "places.pwpl")
+                    sources.append((folder / "places.pwpl", packs._file_checksum(folder, "places.pwpl")))
             cache = packs.data_dir(self._data_dir) / "index"
-            self._place_indexes = [_placefile.open_index(source, cache) for source in sources if source.is_file()]
+            self._place_indexes = [
+                _placefile.open_index(source, cache, digest) for source, digest in sources if source.is_file()
+            ]
         return self._place_indexes
 
     @staticmethod

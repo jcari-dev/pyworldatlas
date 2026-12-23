@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
 from pathlib import Path
 import random
 import sqlite3
@@ -126,6 +127,21 @@ class PlaceIndexTests(unittest.TestCase):
             fallback = _placefile.open_index(source, blocked / "cache")
             self.assertEqual(fallback.execute("SELECT count(*) FROM place").fetchone()[0], len(self.records))
             fallback.close()
+
+    def test_known_checksum_opens_the_cached_index_without_reading_the_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "places.pwpl"
+            source.write_bytes(self.data)
+            cache = Path(folder) / "cache"
+            digest = sha256(self.data).hexdigest()
+            _placefile.open_index(source, cache, digest).close()
+            # The same index file serves a caller that hashes and one that does not.
+            _placefile.open_index(source, cache).close()
+            self.assertEqual(len(list(cache.glob("places-*.sqlite3"))), 1)
+            source.unlink()
+            cached = _placefile.open_index(source, cache, digest)
+            self.assertEqual(cached.execute("SELECT count(*) FROM place").fetchone()[0], len(self.records))
+            cached.close()
 
 
 @unittest.skipUnless(SCHOOL_ATLAS.is_file(), "school atlas not built")
