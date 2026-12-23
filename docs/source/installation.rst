@@ -33,9 +33,10 @@ installed version:
 Optional data packs
 -------------------
 
-The core package is complete on its own. Packs add more data, each installed
-once with ``pyworldatlas get NAME`` and checked against a SHA-256 checksum
-pinned in the library. ``pyworldatlas packs`` lists what is installed.
+The core package is complete on its own. Packs add more data. Install each one
+once with ``pyworldatlas get NAME``. The atlas checks every download against a
+known fingerprint (a SHA-256 checksum), so you get exactly the file that was
+published. ``pyworldatlas packs`` lists what is installed.
 
 .. list-table::
    :header-rows: 1
@@ -117,7 +118,7 @@ Test the exact release artifact without consulting a package index:
 
 .. code-block:: console
 
-   python -m pip install --no-index --no-deps dist/pyworldatlas-0.13.2-py3-none-any.whl
+   python -m pip install --no-index --no-deps dist/pyworldatlas-0.13.3-py3-none-any.whl
 
 Verify the installation
 -----------------------
@@ -126,7 +127,7 @@ Verify the installation
 
    >>> import pyworldatlas
    >>> pyworldatlas.__version__
-   '0.13.2'
+   '0.13.3'
    >>> from pyworldatlas import Atlas
    >>> with Atlas() as atlas:
    ...     print(atlas.country("DO").capital.name)

@@ -9,11 +9,11 @@ computer, inside a reproducible build, or during a flight.
 The product promise
 -------------------
 
-PyWorldAtlas is designed around four constraints:
+PyWorldAtlas is built on five promises:
 
 Offline by default
-   Package use never makes a network request. Source downloads happen only in
-   the separate development pipeline.
+   The atlas works without internet. It goes online only when you ask it to,
+   with ``pyworldatlas get``, to download an optional pack.
 
 Small enough to understand
    The runtime uses the Python standard library and one normalized SQLite
@@ -28,7 +28,8 @@ Traceable to sources
    Country identity and regional classification come from UN M49. Profile,
    capital, and populated-place records come from GeoNames. Complete local
    display names come from Unicode CLDR, while reviewed national official forms
-   come from UNGEGN. English formal names use a public-domain Factbook base with
+   come from UNGEGN. English formal names use a public-domain CIA World Factbook
+   base (a United States government publication) with
    eight exact reviewed UN or Wikidata exceptions. Source references are
    exposed on profiles and local-name records.
 
@@ -71,8 +72,10 @@ What is bundled
      - 248
    * - Primary capitals
      - 241 / 248
-   * - Populated places
+   * - Cities and towns in country profiles
      - 6,265
+   * - Places you can search by name
+     - 207,664
    * - Selected local-language identities
      - 248 / 248
    * - Sourced English formal names
@@ -105,5 +108,5 @@ What is bundled
      - 240 / 248
    * - Köppen-Geiger climate profiles
      - 241 / 248
-   * - Overview and Standard 3D maps
+   * - Overview and Standard 3D maps (optional packs)
      - 248 / 248 each

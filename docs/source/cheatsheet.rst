@@ -90,8 +90,10 @@ Learn
 With the optional packs
 -----------------------
 
-These need a :term:`pack` first, such as ``pyworldatlas get statistics``. See
-:doc:`installation`.
+These need a :term:`pack` first. Run ``pyworldatlas get statistics`` for the
+numbers, ``pyworldatlas get landmarks`` for World Heritage sites, and
+``pyworldatlas get maps`` for the maps. See :doc:`installation`. Rankings show
+what the sources report. They do not say one country is better than another.
 
 .. doctest::
 

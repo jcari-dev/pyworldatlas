@@ -7,7 +7,7 @@ keeps that session alive while you explore.
 
 .. raw:: html
 
-   <div id="atlas-playground" class="atlas-playground" data-package="pyworldatlas==0.13.2">
+   <div id="atlas-playground" class="atlas-playground" data-package="pyworldatlas==0.13.3">
      <div class="atlas-playground-header">
        <div>
          <p class="atlas-playground-eyebrow">Python in your browser</p>
@@ -20,21 +20,21 @@ keeps that session alive while you explore.
        </div>
      </div>
 
-     <div class="atlas-runtime-facts" aria-label="Playground runtime">
+     <div class="atlas-runtime-facts" role="group" aria-label="Playground runtime">
        <span>Python <strong data-role="python-version">starting</strong></span>
-       <span>PyWorldAtlas <strong data-role="library-version">0.13.2</strong></span>
+       <span>PyWorldAtlas <strong data-role="library-version">0.13.3</strong></span>
        <span>Dataset <strong data-role="dataset-version">bundled</strong></span>
        <span>Recipes <strong>21 ready</strong></span>
      </div>
 
      <section class="atlas-explore" aria-labelledby="atlas-explore-title">
        <h3 id="atlas-explore-title" class="atlas-control-label">Look up anything</h3>
-       <form class="atlas-explore-form" data-role="explore-form" role="search">
+       <form class="atlas-explore-form" data-role="explore-form" role="search" aria-labelledby="atlas-explore-title">
          <label class="visually-hidden" for="atlas-explore-query">A country, city, mountain, lake, or landmark</label>
          <input id="atlas-explore-query" data-role="explore-query" type="search" autocomplete="off"
                 placeholder="Try Japan, Everest, or Lake Titicaca" disabled>
          <button type="submit" class="atlas-button atlas-button-run" data-action="explore" disabled>Explore</button>
-         <button type="button" class="atlas-button atlas-explore-surprise" data-action="surprise" disabled>🎲 Surprise me</button>
+         <button type="button" class="atlas-button atlas-explore-surprise" data-action="surprise" disabled><span aria-hidden="true">🎲</span> Surprise me</button>
        </form>
        <p class="atlas-explore-status" data-role="explore-status" aria-live="polite"></p>
        <ol class="atlas-explore-results" data-role="explore-results"></ol>
@@ -54,8 +54,8 @@ keeps that session alive while you explore.
      </section>
 
      <div class="atlas-preset-section">
-       <p class="atlas-control-label">Ready-to-run recipe library</p>
-       <div class="atlas-preset-list" data-role="presets"></div>
+       <p class="atlas-control-label" id="atlas-presets-title">Ready-to-run recipe library</p>
+       <div class="atlas-preset-list" data-role="presets" role="group" aria-labelledby="atlas-presets-title"></div>
      </div>
 
      <div class="atlas-playground-workspace">
@@ -95,7 +95,7 @@ keeps that session alive while you explore.
 What is running?
 ----------------
 
-This is the real ``pyworldatlas==0.13.2`` wheel published on PyPI, not a
+This is the real ``pyworldatlas==0.13.3`` wheel published on PyPI, not a
 JavaScript imitation or a remote demonstration API. `Pyodide`_ runs CPython in
 WebAssembly, while a module Web Worker keeps execution away from the page's
 interface. After startup, country queries read the same bundled SQLite database

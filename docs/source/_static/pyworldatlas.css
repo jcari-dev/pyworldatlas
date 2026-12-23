@@ -1,13 +1,13 @@
 /* A restrained visual layer over the standard Read the Docs theme. */
 :root {
-  --atlas-blue: #246f95;
+  --atlas-blue: #1c5674;
   --atlas-blue-soft: #edf6fb;
-  --atlas-teal: #2c736d;
+  --atlas-teal: #235c58;
   --atlas-teal-soft: #eef8f5;
   --atlas-gold: #9a762f;
   --atlas-gold-soft: #fbf6e9;
   --atlas-ink: #2f3b45;
-  --atlas-muted: #5e6d78;
+  --atlas-muted: #49545d;
   --atlas-line: #dce6ec;
 }
 
@@ -36,12 +36,12 @@
 .rst-content h2 {
   padding-bottom: 0.3rem;
   border-bottom: 1px solid #e6edf1;
-  color: #31596d;
+  color: #30586c;
 }
 
 .rst-content h3,
 .rst-content .rubric {
-  color: #3f6d79;
+  color: #365d68;
 }
 
 .rst-content a,
@@ -50,7 +50,7 @@
 }
 
 .wy-side-nav-search {
-  background: #246f95;
+  background: #1c5674;
 }
 
 .atlas-hero {
@@ -87,7 +87,8 @@
 }
 
 .atlas-kicker {
-  color: var(--atlas-teal);
+  /* A shade darker than --atlas-teal: 7:1 on the palest part of the hero. */
+  color: #1f5450;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.075em;
@@ -136,7 +137,7 @@
 .atlas-stat strong {
   display: block;
   margin-bottom: 0.1rem;
-  color: #265f7c;
+  color: #265e7b;
   font-family: Roboto Slab, Georgia, serif;
   font-size: 1.35rem;
 }
@@ -181,12 +182,12 @@
 .atlas-card h3,
 .atlas-card .rubric {
   margin: 0 0 0.45rem;
-  color: #31596d;
+  color: #30586c;
   font-size: 1rem;
 }
 
 .atlas-card strong {
-  color: #31596d;
+  color: #30586c;
 }
 
 .atlas-card-blue {
@@ -274,7 +275,7 @@
   padding: 0.18rem 0.55rem;
   background: var(--atlas-teal-soft);
   border-radius: 999px;
-  color: #2e6e68;
+  color: #275c57;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.025em;
@@ -383,7 +384,7 @@
 }
 
 .rst-content dl.py .property {
-  color: #55717f;
+  color: #3f535e;
 }
 
 .rst-content dl.py .viewcode-link {
@@ -404,7 +405,7 @@
 }
 
 .rst-content .admonition.tip > .admonition-title {
-  background: #2c736d;
+  background: #235c58;
 }
 
 .rst-content .admonition.note {
@@ -529,7 +530,7 @@
   background: #fff;
   border: 1px solid #cadbe4;
   border-radius: 7px;
-  color: #31596d;
+  color: #30586c;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -584,7 +585,7 @@
 
 .atlas-playground-header p {
   margin: 0;
-  color: #4f626e;
+  color: #41515c;
 }
 
 .atlas-playground-header kbd {
@@ -617,7 +618,7 @@
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid #d2e0e6;
   border-radius: 999px;
-  color: #536670;
+  color: #44545d;
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -664,7 +665,7 @@
   background: #fff;
   border: 1px solid #dce6eb;
   border-radius: 999px;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.72rem;
 }
 
@@ -712,7 +713,7 @@
 .atlas-playground .atlas-explore-status {
   min-height: 1.2em;
   margin: 0.45rem 0;
-  color: #4f6370;
+  color: #475864;
   font-size: 0.8rem;
 }
 
@@ -752,7 +753,7 @@
 
 .atlas-playground .atlas-explore-subtitle {
   margin: 0 0 0.45rem;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.75rem;
 }
 
@@ -771,7 +772,7 @@
   padding: 0;
   background: none;
   border: 0;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -799,7 +800,7 @@
 
 .atlas-playground .atlas-quiz-intro {
   margin: 0 0 0.6rem;
-  color: #4f6370;
+  color: #475864;
   font-size: 0.85rem;
 }
 
@@ -814,7 +815,7 @@
 
 .atlas-playground .atlas-quiz-progress {
   margin: 0;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -895,7 +896,7 @@
 
 .atlas-playground .atlas-control-label {
   margin: 0 0 0.38rem;
-  color: #576a75;
+  color: #485861;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.045em;
@@ -914,7 +915,7 @@
 
 .atlas-playground .atlas-preset-group-label {
   margin: 0 0 0.28rem;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.035em;
@@ -946,13 +947,13 @@
 
 .atlas-preset strong {
   margin-bottom: 0.08rem;
-  color: #31596d;
+  color: #30586c;
   font-size: 0.78rem;
 }
 
 .atlas-preset span {
   overflow: hidden;
-  color: #5c6b75;
+  color: #49555c;
   font-size: 0.68rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1056,7 +1057,7 @@
 }
 
 .atlas-output-muted {
-  color: #84959f;
+  color: #98a7af;
 }
 
 .atlas-output-stderr {
@@ -1076,7 +1077,7 @@
   padding: 0.48rem 0.68rem;
   background: #22313b;
   border-top: 1px solid #334650;
-  color: #97a9b3;
+  color: #b0bec5;
   font-size: 0.68rem;
 }
 
@@ -1118,7 +1119,7 @@
 }
 
 .atlas-button-run {
-  background: #2c736d;
+  background: #235c58;
   border-color: #3b8a83;
   color: #fff;
 }
@@ -1148,7 +1149,7 @@
   background: var(--atlas-blue-soft);
   border: 1px solid #c9e0eb;
   border-radius: 6px;
-  color: #286b8b;
+  color: #215873;
   font-size: 0.82rem;
   font-weight: 650;
   text-decoration: none;
@@ -1169,8 +1170,21 @@
 
 .rst-content .atlas-recipe-launch-primary:hover,
 .rst-content .atlas-recipe-launch-primary:focus-visible {
-  background: #286f69;
-  border-color: #286f69;
+  background: #1c4a47;
+  border-color: #1c4a47;
+}
+
+/* The narrow-screen menu toggle is a button; it keeps the look of the theme's icon. */
+.wy-nav-top button.atlas-menu-toggle {
+  float: left;
+  margin: 0;
+  padding: 0;
+  padding-top: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 30px;
+  cursor: pointer;
 }
 
 .visually-hidden {
@@ -1328,7 +1342,7 @@
   background: #fff;
   border: 1px solid #9fb6c2;
   border-radius: 6px;
-  color: #24485a;
+  color: #204050;
   cursor: pointer;
   font: 600 0.72rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   opacity: 0.85;
@@ -1407,25 +1421,113 @@
 /* Text the base theme draws below 4.5:1 contrast. */
 .rst-content code.literal,
 .rst-content tt.literal {
-  color: #b83226;
+  color: #a22c22;
 }
 
 footer,
 footer p,
 .rst-footer-buttons + hr + div,
 footer .rst-content {
-  color: #5e6d78;
+  color: #49545d;
+}
+
+/* A link inside a sentence must not be told apart by color alone. */
+footer p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The arrows that open and close a menu section were 11 by 18 pixels. They
+   keep their look and gain an area of at least 24 by 24 pixels to click or
+   tap, with room to spare when the page is zoomed. */
+.wy-menu-vertical li button.toctree-expand {
+  min-width: 25px;
+  min-height: 25px;
+  /* Centered on its 18-pixel line, so it stays inside its own menu row. */
+  margin: -3.5px 0 -3.5px -1.7em;
+  text-align: center;
+}
+
+/* On a narrow screen the index puts one short link under another. Each gets
+   enough height to tap without hitting its neighbour. */
+.rst-content table.indextable li > a,
+.rst-content .genindex-jumpbox a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
+/* At 320 pixels wide (a small phone, or a desktop zoomed to 400%) a page must
+   not scroll sideways. Long names in running text break instead of pushing
+   the page wider, and the index stacks its two columns. */
+.rst-content code.literal,
+.rst-content code.xref,
+.rst-content code .pre,
+.rst-content dl dt strong,
+.rst-content dl dd strong,
+.rst-content dl dd em {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media screen and (max-width: 480px) {
+  .rst-content table.indextable,
+  .rst-content table.indextable tbody,
+  .rst-content table.indextable tr,
+  .rst-content table.indextable td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .rst-content table.indextable li {
+    overflow-wrap: anywhere;
+  }
+
+  /* Argument lists sit under their label instead of beside it. */
+  html.writer-html5 .rst-content dl.field-list {
+    display: block;
+  }
+
+  html.writer-html5 .rst-content dl.field-list > dd {
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* The theme removes the focus outline from its buttons and text boxes, and
+   two of our own controls showed only a faint border change. Each now has a
+   clear ring when reached by keyboard. */
+footer .btn:focus-visible,
+.rst-content a.atlas-door:focus-visible,
+.atlas-preset:focus-visible {
+  outline: 2px solid #3981a5;
+  outline-offset: 2px;
+}
+
+.wy-side-nav-search input[type="text"]:focus-visible,
+.wy-nav-side a:focus-visible,
+.wy-nav-side button:focus-visible,
+.wy-nav-top a:focus-visible,
+.wy-nav-top button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* A code block that scrolls sideways can be reached and scrolled by keyboard. */
+.rst-content pre[tabindex="0"]:focus-visible {
+  outline: 2px solid #3981a5;
+  outline-offset: -2px;
 }
 
 .rst-content .note .admonition-title,
 .rst-content .seealso .admonition-title {
-  background: #246f95;
+  background: #1c5674;
 }
 
 .rst-content .warning .admonition-title,
 .rst-content .caution .admonition-title,
 .rst-content .attention .admonition-title {
-  background: #8a5a12;
+  background: #7b5010;
 }
 
 .rst-content .danger .admonition-title,
@@ -1439,15 +1541,59 @@ footer .rst-content {
 
 .rst-content dl.py dt.sig a,
 .rst-content dl.py dt.sig a .pre {
-  color: #1d5f8a;
+  color: #1a557b;
 }
 
 html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt {
   color: #234b60;
 }
 
+/* Text the base theme and the code colors draw below 7:1 contrast: each color is
+   the nearest of the same hue that reaches 7:1. */
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: #93c6e7;
+}
+
+@media screen and (prefers-color-scheme: light) {
+  .wy-nav-top {
+    background: #1e5d87;
+  }
+
+  .rst-content .viewcode-back {
+    color: #176638;
+  }
+
+  html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) dl:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt {
+    color: #505050;
+  }
+
+  .highlight .c, .highlight .ch, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+    color: #146700;
+  }
+
+  .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr,
+  .highlight .kt, .highlight .nb {
+    color: #a30d8c;
+  }
+
+  .highlight .s, .highlight .sa, .highlight .sb, .highlight .dl, .highlight .sd, .highlight .s2,
+  .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .s1,
+  .highlight .ss {
+    color: #b01714;
+  }
+
+  .highlight .nc {
+    color: #375f65;
+  }
+}
+
 /* Dark mode follows the reader's system setting. */
 @media screen and (prefers-color-scheme: dark) {
+  .atlas-kicker {
+    color: var(--atlas-teal);
+  }
+
   :root {
     --atlas-blue: #7cc0e3;
     --atlas-blue-soft: #16252f;
@@ -1572,8 +1718,8 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
 
   .rst-content .atlas-project-link-primary,
   .rst-content .atlas-recipe-launch-primary {
-    background: #2c736d;
-    border-color: #2c736d;
+    background: #235c58;
+    border-color: #235c58;
     color: #fff;
   }
 
@@ -1622,7 +1768,7 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
 
   .rst-content .highlight .hll { background-color: #6e7681 }
   .rst-content .highlight { background: #0d1117; color: #E6EDF3 }
-  .rst-content .highlight .c { color: #8B949E; font-style: italic }
+  .rst-content .highlight .c { color: #969fa8; font-style: italic }
   .rst-content .highlight .err { color: #F85149 }
   .rst-content .highlight .esc { color: #E6EDF3 }
   .rst-content .highlight .g { color: #E6EDF3 }
@@ -1632,20 +1778,20 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
   .rst-content .highlight .o { color: #FF7B72; font-weight: bold }
   .rst-content .highlight .x { color: #E6EDF3 }
   .rst-content .highlight .p { color: #E6EDF3 }
-  .rst-content .highlight .ch { color: #8B949E; font-style: italic }
-  .rst-content .highlight .cm { color: #8B949E; font-style: italic }
-  .rst-content .highlight .cp { color: #8B949E; font-weight: bold; font-style: italic }
-  .rst-content .highlight .cpf { color: #8B949E; font-style: italic }
-  .rst-content .highlight .c1 { color: #8B949E; font-style: italic }
-  .rst-content .highlight .cs { color: #8B949E; font-weight: bold; font-style: italic }
+  .rst-content .highlight .ch { color: #969fa8; font-style: italic }
+  .rst-content .highlight .cm { color: #969fa8; font-style: italic }
+  .rst-content .highlight .cp { color: #969fa8; font-weight: bold; font-style: italic }
+  .rst-content .highlight .cpf { color: #969fa8; font-style: italic }
+  .rst-content .highlight .c1 { color: #969fa8; font-style: italic }
+  .rst-content .highlight .cs { color: #969fa8; font-weight: bold; font-style: italic }
   .rst-content .highlight .gd { color: #FFA198; background-color: #490202 }
   .rst-content .highlight .ge { color: #E6EDF3; font-style: italic }
   .rst-content .highlight .ges { color: #E6EDF3; font-weight: bold; font-style: italic }
   .rst-content .highlight .gr { color: #FFA198 }
   .rst-content .highlight .gh { color: #79C0FF; font-weight: bold }
   .rst-content .highlight .gi { color: #56D364; background-color: #0F5323 }
-  .rst-content .highlight .go { color: #8B949E }
-  .rst-content .highlight .gp { color: #8B949E }
+  .rst-content .highlight .go { color: #969fa8 }
+  .rst-content .highlight .gp { color: #969fa8 }
   .rst-content .highlight .gs { color: #E6EDF3; font-weight: bold }
   .rst-content .highlight .gu { color: #79C0FF }
   .rst-content .highlight .gt { color: #FF7B72 }
@@ -1970,6 +2116,6 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
 
   .rst-content .highlight .linenos,
   .rst-content .linenos {
-    color: #8b949e;
+    color: #969fa8;
   }
 }

@@ -27,11 +27,11 @@ PyWorldAtlas
    .. container:: atlas-hero-map
 
       .. image:: /_static/iceland-standard-map.png
-         :alt: PyWorldAtlas Standard 3D elevation map of Iceland
+         :alt: Maps guide: a 3D elevation map of Iceland drawn by PyWorldAtlas, with Reykjavík and the river Þjórsá labeled and heights colored from sea level to 1,800 meters
          :target: maps.html
 
 248 countries and areas · 200,000 places · 0 dependencies · Python 3.10 to
-3.15 · version 0.13.2
+3.15 · version 0.13.3
 
 Start in three lines
 --------------------
@@ -119,7 +119,7 @@ See the terrain in 3D, after ``pyworldatlas get maps``:
    atlas.map("Iceland").show(auto_rotate=True)
 
 .. image:: /_static/iceland-rotation.gif
-   :alt: Animated PyWorldAtlas Standard 3D elevation map of Iceland
+   :alt: Maps guide: the 3D map of Iceland turning a full circle, with Reykjavík labeled and rivers, towns, mountains, water and ice, and landmarks marked
    :target: maps.html
 
 .. testcleanup::

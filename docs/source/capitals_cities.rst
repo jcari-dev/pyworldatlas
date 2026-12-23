@@ -1,15 +1,17 @@
 Capitals and major cities
 =========================
 
-Explore primary capitals and the bundled populated-place collection as typed,
-coordinate-bearing records. Lookups remain local and require no mapping
-service.
+Look up capitals and large cities, each with its coordinates. Everything works
+offline. This page covers the 6,265 cities of 100,000 people or more, plus
+every capital. For smaller towns, mountains, and lakes, see :doc:`places`.
 
 Capital records
 ---------------
 
-The current snapshot provides 241 primary-capital records for 248 UN M49
-countries and areas. The schema supports multiple capitals so later releases
+The atlas holds one capital for 241 of the 248 countries and areas on the UN
+M49 list, each as recorded by GeoNames. Some places have more than one
+capital, or a capital that institutions name differently. PyWorldAtlas repeats
+what the source records and takes no position. The schema supports multiple capitals so later releases
 can represent administrative, legislative, judicial, and other roles without
 redesigning the runtime model.
 
@@ -36,7 +38,8 @@ Missing capitals
 ``Country.capital`` returns ``None`` when the source intersection has no usable
 capital record. This currently applies to Antarctica, Bouvet Island, British
 Indian Ocean Territory, Heard Island and McDonald Islands, Tokelau, United
-States Minor Outlying Islands, and Western Sahara.
+States Minor Outlying Islands, and Western Sahara. This reflects the source
+only. It says nothing about the status of any place.
 
 .. doctest::
 

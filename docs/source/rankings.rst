@@ -33,8 +33,10 @@ the source reports zero coastline and never turns missing data into a result.
 Country rankings
 ----------------
 
-:meth:`Atlas.rank <pyworldatlas.Atlas.rank>` ranks countries by any of these
-metrics, and by every statistic in the statistics pack (see :doc:`statistics`):
+:meth:`Atlas.rank <pyworldatlas.Atlas.rank>` orders the 248 countries and areas
+on the UN M49 list by any of these metrics, and by every statistic in the
+statistics pack (see :doc:`statistics`). A ranking shows what the sources
+report. It does not say one place is better than another:
 
 .. list-table:: Ranking metrics
    :header-rows: 1
@@ -52,7 +54,7 @@ metrics, and by every statistic in the statistics pack (see :doc:`statistics`):
      - Population divided by total area
      - ``people/km²``
    * - ``border_count``
-     - Accepted reviewed land-border relationships
+     - Land-border relationships recorded in the reviewed sources
      - ``countries``
    * - ``major_city_count``
      - Bundled populated-place records

@@ -89,8 +89,9 @@ From the command line:
 On a world map
 --------------
 
-:meth:`~pyworldatlas.Atlas.world_map` colors every country by one
-indicator, using each country's latest value or the value for one year. It
+:meth:`~pyworldatlas.Atlas.world_map` colors each country and area by one
+indicator, using its latest value or the value for one year. Outlines come
+from the map pack, and the map takes no position on any boundary or status. It
 needs a map pack as well (``pyworldatlas get maps-lite``). Countries fall into
 five classes that each hold about the same number of countries, from light
 (smaller numbers) to dark (larger numbers). Countries without a value are
@@ -125,7 +126,7 @@ How the numbers are kept
   they describe. Each indicator names its original source, such as the United
   Nations Population Division.
 - A year with no published value stays empty; nothing is estimated or filled
-  in. Small territories the World Bank does not cover have no values.
+  in. Places the World Bank does not publish values for stay empty.
 - Countries are matched by their ISO 3166 code. The World Bank's world total
   is included; its regional and income groupings are not.
 - Numbers describe places, not people's worth. See the official statistics
