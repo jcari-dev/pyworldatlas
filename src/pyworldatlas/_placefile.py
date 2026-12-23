@@ -32,6 +32,7 @@ import tempfile
 from typing import TypedDict
 
 from ._normalization import normalize_name
+from .database import Connection
 
 MAGIC = b"PWPL"
 FORMAT = 1
@@ -470,10 +471,12 @@ def open_index(source: Path, cache: Path | None, digest: str | None = None) -> s
         except OSError:
             pass  # an unwritable cache folder falls back to an index in memory
         if target.is_file():
-            connection = sqlite3.connect(f"file:{target.resolve().as_posix()}?mode=ro", uri=True)
+            connection = sqlite3.connect(
+                f"file:{target.resolve().as_posix()}?mode=ro", uri=True, factory=Connection
+            )
             connection.row_factory = sqlite3.Row
             return connection
-    connection = sqlite3.connect(":memory:")
+    connection = sqlite3.connect(":memory:", factory=Connection)
     build_index(data if data is not None else source.read_bytes(), connection)
     connection.row_factory = sqlite3.Row
     return connection

@@ -91,6 +91,9 @@ class Atlas:
     database promptly; already materialized immutable models remain usable.
     Runtime lookups and calculations require no network access.
 
+    An atlas belongs to the thread that created it. A program with several
+    threads creates one :class:`Atlas` in each thread that needs one.
+
     ``data_dir`` selects the folder of optional data packs, such as 3D maps.
     It defaults to ``PYWORLDATLAS_DATA`` or a per-user folder; see
     :mod:`pyworldatlas.packs`.
