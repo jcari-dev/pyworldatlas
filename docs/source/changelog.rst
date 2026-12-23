@@ -7,10 +7,17 @@ changes. The newest published release appears first.
 0.13.2
 ------
 
-Python 3.15.
+Python 3.15, and a quicker start with the place packs.
 
 - **New:** Python 3.15 is supported and tested on Linux, Windows, and macOS,
   next to 3.10 through 3.14.
+- **Faster:** with a place pack installed, the first place search no longer
+  reads the pack again to find its index, and ``pyworldatlas get`` checks a
+  downloaded pack once instead of twice.
+- **Clearer:** using an ``Atlas`` from a thread other than the one that created
+  it now says what to do: create one ``Atlas`` in each thread.
+- **Docs:** each guide has its own description in search results and link
+  previews, and the sitemap gives every page a date.
 
 0.13.1
 ------

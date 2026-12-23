@@ -326,16 +326,24 @@ class EducationalPolicyTests(unittest.TestCase):
 
         self.assertIn("name: pypi\n", workflow)
         self.assertEqual(workflow.count("name: pypi-core-distributions"), 2)
-        self.assertEqual(
-            workflow.count("uses: pypa/gh-action-pypi-publish@release/v1"),
-            1,
-        )
+        self.assertEqual(workflow.count("uses: pypa/gh-action-pypi-publish@"), 1)
         self.assertIn("dist/*.pack", workflow)
         self.assertIn('gh release create "$GITHUB_REF_NAME" dist/*', workflow)
         for retired in ("mapview", "mapdata", "packages/"):
             for path in (ROOT / ".github/workflows").glob("*.yml"):
                 with self.subTest(retired=retired, workflow=path.name):
                     self.assertNotIn(retired, path.read_text(encoding="utf-8"))
+
+    def test_workflow_actions_are_pinned_to_commits(self):
+        pinned = re.compile(r"uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$")
+        seen = 0
+        for path in (ROOT / ".github/workflows").glob("*.yml"):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if "uses:" in line:
+                    seen += 1
+                    with self.subTest(workflow=path.name, line=line.strip()):
+                        self.assertRegex(line, pinned)
+        self.assertGreater(seen, 10)
 
     def test_browser_playground_examples_execute(self):
         interface = (ROOT / "docs/source/_static/playground.js").read_text(
