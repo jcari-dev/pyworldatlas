@@ -87,7 +87,8 @@
 }
 
 .atlas-kicker {
-  color: var(--atlas-teal);
+  /* A shade darker than --atlas-teal: 7:1 on the palest part of the hero. */
+  color: #1f5450;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.075em;
@@ -584,7 +585,7 @@
 
 .atlas-playground-header p {
   margin: 0;
-  color: #475863;
+  color: #41515c;
 }
 
 .atlas-playground-header kbd {
@@ -617,7 +618,7 @@
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid #d2e0e6;
   border-radius: 999px;
-  color: #4a5b64;
+  color: #44545d;
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -1533,6 +1534,10 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
 
 /* Dark mode follows the reader's system setting. */
 @media screen and (prefers-color-scheme: dark) {
+  .atlas-kicker {
+    color: var(--atlas-teal);
+  }
+
   :root {
     --atlas-blue: #7cc0e3;
     --atlas-blue-soft: #16252f;
