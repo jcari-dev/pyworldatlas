@@ -1457,6 +1457,62 @@ footer p a {
   padding: 2px 0;
 }
 
+/* At 320 pixels wide (a small phone, or a desktop zoomed to 400%) a page must
+   not scroll sideways. Long names in running text break instead of pushing
+   the page wider, and the index stacks its two columns. */
+.rst-content code.literal,
+.rst-content code.xref,
+.rst-content code .pre,
+.rst-content dl dt strong,
+.rst-content dl dd strong,
+.rst-content dl dd em {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media screen and (max-width: 480px) {
+  .rst-content table.indextable,
+  .rst-content table.indextable tbody,
+  .rst-content table.indextable tr,
+  .rst-content table.indextable td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .rst-content table.indextable li {
+    overflow-wrap: anywhere;
+  }
+
+  /* Argument lists sit under their label instead of beside it. */
+  html.writer-html5 .rst-content dl.field-list {
+    display: block;
+  }
+
+  html.writer-html5 .rst-content dl.field-list > dd {
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* The theme removes the focus outline from its buttons and text boxes, and
+   two of our own controls showed only a faint border change. Each now has a
+   clear ring when reached by keyboard. */
+footer .btn:focus-visible,
+.rst-content a.atlas-door:focus-visible,
+.atlas-preset:focus-visible {
+  outline: 2px solid #3981a5;
+  outline-offset: 2px;
+}
+
+.wy-side-nav-search input[type="text"]:focus-visible,
+.wy-nav-side a:focus-visible,
+.wy-nav-side button:focus-visible,
+.wy-nav-top a:focus-visible,
+.wy-nav-top button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 /* A code block that scrolls sideways can be reached and scrolled by keyboard. */
 .rst-content pre[tabindex="0"]:focus-visible {
   outline: 2px solid #3981a5;
