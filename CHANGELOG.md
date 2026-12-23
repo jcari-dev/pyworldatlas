@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.13.3
+
+An accessibility release for the documentation. The Python package itself is
+unchanged.
+
+- **Accessible:** every documentation page passes an automated accessibility
+  audit (axe-core 4.14) with no violations, in light and dark mode, on a wide
+  screen and on a phone.
+- **Contrast:** all text meets the 7:1 contrast ratio in light and dark mode.
+- **Keyboard:** every control shows a clear focus ring, the arrows that open a
+  menu section are large enough to tap, and a code example that scrolls
+  sideways can be reached and scrolled with the keyboard.
+- **Small screens and zoom:** no page scrolls sideways at 320 pixels wide,
+  which is also what a desktop browser shows at 400% zoom.
+- **Structure:** the footer is a page landmark, the phone menu is a real
+  button, the search page has a heading, and the six quest answers each have
+  their own name.
+- **Plainer words:** the guides say which source each convention comes from,
+  such as capitals, land borders, and the one country code a place carries,
+  and that the atlas takes no position. Several beginner pages lost their
+  jargon.
+- **Fixed:** "Why PyWorldAtlas" listed four promises and described five, and
+  the cheat sheet named one pack where its examples need three.
+
 ## 0.13.2
 
 Python 3.15, and a quicker start with the place packs.

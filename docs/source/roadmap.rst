@@ -11,9 +11,10 @@ public API until it is implemented, tested, documented, and published.
 
       .. rubric:: Current release
 
-      **0.13.0** is friendly by default: one naming style, results that
-      read well, built-in help, world maps of statistics, and a cheat sheet,
-      quests, and dark mode in the docs.
+      **0.13.3** makes the documentation easier to use with a keyboard, a
+      screen reader, a small screen, or high zoom. The 0.13 line is friendly by
+      default: one naming style, results that read well, built-in help, and
+      world maps of statistics.
 
    .. container:: atlas-card atlas-card-teal
 
@@ -107,6 +108,10 @@ public API until it is implemented, tested, documented, and published.
    * - 0.13.2
      - Complete
      - Python 3.15 and a quicker start with the place packs
+     - Published
+   * - 0.13.3
+     - Complete
+     - Accessible, plainer documentation
      - Published
    * - 0.14.0
      - Planned
