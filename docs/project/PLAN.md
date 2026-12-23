@@ -193,7 +193,7 @@ on a slow 3G connection, and every place on Earth under 2 minutes on a slow
 
 | Measure | Budget |
 |---|---|
-| `import pyworldatlas` | under 50 ms |
+| `import pyworldatlas` | under 50 ms (not met: about 100 to 125 ms on a desktop, mostly building the model dataclasses and loading SQLite; the test guard allows 400 ms) |
 | Any single lookup | under 5 ms |
 | Proximity search over 50,000+ places | under 10 ms |
 | Core memory | under 50 MB |

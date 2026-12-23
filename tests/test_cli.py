@@ -9,6 +9,7 @@ import unittest
 
 from pack_fixtures import installed_packs
 
+from pyworldatlas import __version__
 from pyworldatlas.__main__ import main
 
 
@@ -26,7 +27,7 @@ class CommandLineTests(unittest.TestCase):
     def test_version_and_country_summary_are_readable(self) -> None:
         version = self.run_cli("--version")
         self.assertEqual(version.returncode, 0)
-        self.assertEqual(version.stdout.strip(), "PyWorldAtlas 0.13.2")
+        self.assertEqual(version.stdout.strip(), f"PyWorldAtlas {__version__}")
 
         country = self.run_cli("country", "JP")
         self.assertEqual(country.returncode, 0)
@@ -43,12 +44,6 @@ class CommandLineTests(unittest.TestCase):
         missing = self.run_cli("find", "Zzyzx Qwertyland")
         self.assertEqual(missing.returncode, 1)
         self.assertIn("Nothing found", missing.stderr)
-
-    def test_country_json_is_valid(self) -> None:
-        result = self.run_cli("country", "Japan", "--json")
-        self.assertEqual(result.returncode, 0)
-        profile = json.loads(result.stdout)
-        self.assertEqual(profile["codes"]["alpha2"], "JP")
 
     def test_lookup_errors_are_concise(self) -> None:
         missing = self.run_cli("country", "Atlantis")

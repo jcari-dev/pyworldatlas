@@ -170,7 +170,11 @@ def add(file: str | Path, path: str | Path | None = None) -> InstalledPack:
     source = Path(file).expanduser()
     if not source.is_file():
         raise PackError(f"Pack file not found: {source}")
-    digest = _file_sha256(source)
+    return _install(source, _file_sha256(source), path)
+
+
+def _install(source: Path, digest: str, path: str | Path | None) -> InstalledPack:
+    """Install a pack file whose SHA-256 checksum is ``digest``."""
     matches = [pack for pack in _index().values() if pack.sha256 == digest]
     if not matches:
         raise PackError(
@@ -246,9 +250,10 @@ def get(
                 "If this machine has no internet access, download the file elsewhere "
                 "and run: pyworldatlas add PATH"
             ) from error
-        if _file_sha256(download) != pack.sha256:
+        digest = _file_sha256(download)
+        if digest != pack.sha256:
             raise PackError(f"The downloaded {pack.file} failed its checksum; nothing was installed")
-        return add(download, path)
+        return _install(download, digest, path)
     finally:
         download.unlink(missing_ok=True)
 

@@ -8,7 +8,7 @@ import unittest
 
 from pyworldatlas import (AmbiguousCountryError, AmbiguousPlaceError, Atlas,
                           AtlasClosedError, CapitalNotFoundError, Coordinate,
-                          CountryNotFoundError, PlaceNotFoundError)
+                          CountryNotFoundError, PlaceNotFoundError, __version__)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -594,7 +594,7 @@ class AtlasTests(unittest.TestCase):
 
     def test_dataset_versions(self):
         info = self.atlas.dataset_info()
-        self.assertEqual((info.library_version, info.schema_version, info.dataset_version), ("0.13.2", 8, "2026.10.27.1"))
+        self.assertEqual((info.library_version, info.schema_version, info.dataset_version), (__version__, 8, "2026.10.27.1"))
         self.assertEqual(info.country_count, 248)
 
     def test_english_formal_names_are_sourced_and_discoverable(self):

@@ -17,6 +17,7 @@ from typing import Any
 import webbrowser
 
 from .. import packs
+from ..models import Country, Place
 from ..models._display import friendly_repr
 from ._html import document, rotation_options
 from ._scene import MapDataError, build_figure, describe, load_payload
@@ -77,25 +78,25 @@ class CountryMap:
     @classmethod
     def from_country(
         cls,
-        country: object,
+        country: Country,
         *,
         quality: str = "auto",
         data_dir: str | Path | None = None,
-        places: tuple[Any, ...] = (),
+        places: tuple[Place, ...] = (),
     ) -> CountryMap:
         """Create a map request from a PyWorldAtlas country profile.
 
         ``places`` are :class:`~pyworldatlas.Place` objects to mark on the map.
         """
-        capital = getattr(country, "capital", None)
-        coordinates = getattr(capital, "coordinates", None) if capital else None
+        capital = country.capital
+        coordinates = capital.coordinates if capital else None
         return cls(
-            alpha2=str(getattr(country, "alpha2")),  # noqa: B009
-            country_name=str(getattr(country, "name")),  # noqa: B009
-            flag=getattr(country, "flag", None),
-            capital_name=getattr(capital, "name", None) if capital else None,
-            capital_latitude=getattr(coordinates, "latitude", None) if coordinates else None,
-            capital_longitude=getattr(coordinates, "longitude", None) if coordinates else None,
+            alpha2=country.alpha2,
+            country_name=country.name,
+            flag=country.flag,
+            capital_name=capital.name if capital else None,
+            capital_latitude=coordinates.latitude if coordinates else None,
+            capital_longitude=coordinates.longitude if coordinates else None,
             requested_quality=quality,
             data_dir=None if data_dir is None else str(data_dir),
             places=tuple(
